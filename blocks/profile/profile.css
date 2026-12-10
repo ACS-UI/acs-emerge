@@ -47,20 +47,26 @@ main > .profile-container:not(.bg-gradient-a) {
 
 .profile .profile-card-image {
   position: relative;
+  flex-shrink: 0;
   overflow: hidden;
   max-width: 600px;
   height: auto;
-  aspect-ratio: 3/4;
+  aspect-ratio: 3 / 4;
   border: 1px solid rgb(255 255 255 / 80%);
   border-radius: var(--profile-card-radius);
   background: var(--color-gray-100);
+}
+
+.profile.square .profile-card-image {
+  aspect-ratio: 1 / 1;
 }
 
 .profile .profile-card-image picture,
 .profile .profile-card-image img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
 .profile .profile-card-overlay {
@@ -114,6 +120,7 @@ main > .profile-container:not(.bg-gradient-a) {
 
 .profile.carousel .carousel-track {
   grid-auto-columns: calc(100% - 40px);
+  padding-block: var(--spacing-50);
 }
 
 .profile.overlap.carousel .carousel-track {
@@ -402,14 +409,7 @@ main > .profile-container:not(.bg-gradient-a) {
   .profile.carousel .profile-card-image {
     max-height: 560px;
     max-width: unset;
-    aspect-ratio: auto;
   }
-}
-
-.profile.carousel .profile-card-image picture,
-.profile.carousel .profile-card-image img {
-  height: auto;
-  object-fit: fill;
 }
 
 .profile.carousel .profile-card-name,

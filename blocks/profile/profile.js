@@ -51,7 +51,6 @@ function buildCardFromData(row, overlap = false) {
   }
   const overlay = document.createElement('div');
   overlay.className = 'profile-card-overlay';
-  media.append(overlay);
 
   const name = document.createElement('h3');
   name.className = 'profile-card-name';
@@ -80,6 +79,8 @@ function buildCardFromData(row, overlap = false) {
     if (row.role) body.append(role);
     card.append(media, body);
   }
+
+  if (overlay.textContent.trim()) media.append(overlay);
 
   // wrap the whole card in a link to its detail page (the index row path)
   if (row.path) {
@@ -111,7 +112,6 @@ function buildCard(row, overlap = false) {
   }
   const overlay = document.createElement('div');
   overlay.className = 'profile-card-overlay';
-  media.append(overlay);
 
   // --- body (name + role, always visible below the image) ---
   const body = document.createElement('div');
@@ -153,6 +153,8 @@ function buildCard(row, overlap = false) {
     bio.forEach((p) => overlay.append(p));
     card.append(media, body);
   }
+
+  if (overlay.textContent.trim()) media.append(overlay);
 
   return card;
 }
