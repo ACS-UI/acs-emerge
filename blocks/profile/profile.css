@@ -57,7 +57,8 @@ main > .profile-container:not(.bg-gradient-a) {
   background: var(--color-gray-100);
 }
 
-.profile.square .profile-card-image {
+.profile.square .profile-card-image,
+.profile.carousel .profile-card-image {
   aspect-ratio: 1 / 1;
 }
 
@@ -403,11 +404,10 @@ main > .profile-container:not(.bg-gradient-a) {
 
 @media (width >= 1024px) {
   .profile .profile-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .profile.carousel .profile-card-image {
-    max-height: 560px;
     max-width: unset;
   }
 }
@@ -516,7 +516,7 @@ main > .profile-container:not(.bg-gradient-a) {
 
 @media (width >= 1024px) {
   .profile.carousel .carousel {
-    --carousel-visible: 3;
+    --carousel-visible: 4;
   }
 }
 

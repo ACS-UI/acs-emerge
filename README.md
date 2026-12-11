@@ -35,8 +35,12 @@ npm run lint
 
 ## Profile images and overlays
 
-Profile cards default to consistent 3:4 portrait image areas. For square (1:1) images in a specific block, add the `square` variation to its authored table header: `Profile (square)` or `Profile (overlap, square)` when combined with the existing overlay layout. The variation also works with `carousel`; blocks without `square` retain their portrait sizing.
+Profile carousels use square (1:1) image areas by default, including the `overlap` variant; no `square` variation is needed for carousels. Regular profile grids retain consistent 3:4 portrait image areas. For square images in a grid, add the `square` variation to its authored table header: `Profile (square)` or `Profile (overlap, square)` when combined with the existing overlay layout.
 
-Desktop profile carousels retain a 560px height limit. Images are cropped to fill without distortion. Profile-detail portraits follow the image's natural proportions.
+Carousel images have no fixed height limit so they remain square at any card width. Images are cropped to fill without distortion. Profile-detail portraits follow the image's natural proportions.
 
 The default profile card shows a hover overlay only when biography text is present. The `overlap` variant keeps its authored biography, name, and role inside the overlay; an overlay with no text is omitted.
+
+## Profile cards per row
+
+All Profile variations, including `overlap`, `square`, and `carousel`, display four cards per row on desktop at widths of 1024px and above. No configuration row or additional variation is needed. Mobile and tablet layouts remain unchanged: one card on mobile (with a partial next card visible in carousels) and two at widths of 768px and above.
