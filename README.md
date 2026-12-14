@@ -32,3 +32,15 @@ npm run lint
 1. Install the [AEM CLI](https://github.com/adobe/helix-cli): `npm install -g @adobe/aem-cli`
 1. Start AEM Proxy: `aem up` (opens your browser at `http://localhost:3000`)
 1. Open the `{repo}` directory in your favorite IDE and start coding :)
+
+## Profile images and overlays
+
+All profile cards use square (1:1) image areas by default, including regular grids and the `overlap` and `carousel` variants. No `square` variation is needed; existing `Profile (square)` and `Profile (overlap, square)` table headers continue to work.
+
+Profile card images have no fixed height limit so they remain square at any card width. Images are cropped to fill without distortion. Profile-detail portraits follow the image's natural proportions.
+
+The default profile card shows a hover overlay only when biography text is present. The `overlap` variant keeps its authored biography, name, and role inside the overlay; an overlay with no text is omitted.
+
+## Profile cards per row
+
+All Profile variations, including `overlap`, `square`, and `carousel`, display four cards per row on desktop at widths of 1024px and above. No configuration row or additional variation is needed. Mobile and tablet layouts remain unchanged: one card on mobile (with a partial next card visible in carousels) and two at widths of 768px and above.

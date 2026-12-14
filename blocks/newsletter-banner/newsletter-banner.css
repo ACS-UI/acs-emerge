@@ -2,12 +2,6 @@
   --newsletter-banner-text-color: var(--color-text-static-white);
   --newsletter-banner-accent-color: #f5e003;
   --newsletter-banner-eyebrow-color: var(--color-text-static-white);
-  --newsletter-banner-bg: linear-gradient(
-    95.72deg,
-    var(--color-red-900) 0%,
-    var(--color-magenta-900) 40%,
-    #7155fa 121%
-  );
   --newsletter-banner-eyebrow-size: var(--title-size-m);
   --newsletter-banner-eyebrow-line: 1.2;
   --newsletter-banner-title-size: var(--heading-size-xl);
@@ -20,7 +14,6 @@
   display: flex;
   align-items: center;
   border-radius: var(--newsletter-banner-radius);
-  background: var(--newsletter-banner-bg);
   overflow: hidden;
   color: var(--newsletter-banner-text-color);
 }
