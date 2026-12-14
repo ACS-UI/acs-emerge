@@ -35,9 +35,9 @@ npm run lint
 
 ## Profile images and overlays
 
-Profile carousels use square (1:1) image areas by default, including the `overlap` variant; no `square` variation is needed for carousels. Regular profile grids retain consistent 3:4 portrait image areas. For square images in a grid, add the `square` variation to its authored table header: `Profile (square)` or `Profile (overlap, square)` when combined with the existing overlay layout.
+All profile cards use square (1:1) image areas by default, including regular grids and the `overlap` and `carousel` variants. No `square` variation is needed; existing `Profile (square)` and `Profile (overlap, square)` table headers continue to work.
 
-Carousel images have no fixed height limit so they remain square at any card width. Images are cropped to fill without distortion. Profile-detail portraits follow the image's natural proportions.
+Profile card images have no fixed height limit so they remain square at any card width. Images are cropped to fill without distortion. Profile-detail portraits follow the image's natural proportions.
 
 The default profile card shows a hover overlay only when biography text is present. The `overlap` variant keeps its authored biography, name, and role inside the overlay; an overlay with no text is omitted.
 
