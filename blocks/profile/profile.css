@@ -12,10 +12,10 @@
   --profile-intro-margin-bottom: var(--spacing-500);
   --profile-view-all-margin-top: var(--spacing-250);
   --profile-carousel-intro-max-width: 800px;
-  --profile-overlap-overlay-padding: var(--spacing-275);
-  --profile-overlap-overlay-padding-top: var(--spacing-625);
+  --profile-overlap-overlay-padding: var(--spacing-125);
+  --profile-overlap-overlay-padding-top: var(--spacing-300);
   --profile-overlap-overlay-padding-right: var(--spacing-125);
-  --profile-overlap-overlay-gap: var(--spacing-75);
+  --profile-overlap-overlay-gap: 0;
 }
 
 main > .profile-container:not(.bg-gradient-a) {
@@ -47,10 +47,11 @@ main > .profile-container:not(.bg-gradient-a) {
 
 .profile .profile-card-image {
   position: relative;
+  flex-shrink: 0;
   overflow: hidden;
   max-width: 600px;
   height: auto;
-  aspect-ratio: 3/4;
+  aspect-ratio: 1 / 1;
   border: 1px solid rgb(255 255 255 / 80%);
   border-radius: var(--profile-card-radius);
   background: var(--color-gray-100);
@@ -60,7 +61,8 @@ main > .profile-container:not(.bg-gradient-a) {
 .profile .profile-card-image img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
 .profile .profile-card-overlay {
@@ -114,6 +116,7 @@ main > .profile-container:not(.bg-gradient-a) {
 
 .profile.carousel .carousel-track {
   grid-auto-columns: calc(100% - 40px);
+  padding-block: var(--spacing-50);
 }
 
 .profile.overlap.carousel .carousel-track {
@@ -238,9 +241,10 @@ main > .profile-container:not(.bg-gradient-a) {
 }
 
 .profile.overlap .profile-card-overlay p {
-  font-size: var(--body-size-m);
+  margin: 0;
+  font-size: var(--body-size-s);
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-300);
+  line-height: var(--line-height-200);
   color: var(--color-white);
 }
 
@@ -251,8 +255,6 @@ main > .profile-container:not(.bg-gradient-a) {
     -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     line-clamp: 4;
-    font-size: var(--body-size-xxxl);
-    line-height: var(--line-height-600);
   }
 }
 
@@ -343,7 +345,7 @@ main > .profile-container:not(.bg-gradient-a) {
   margin: var(--spacing-25) 0 0;
   font-size: 11px;
   font-weight: var(--font-weight-bold);
-  line-height: 14px;
+  line-height: 18px;
   color: var(--profile-role-color);
 }
 
@@ -396,20 +398,12 @@ main > .profile-container:not(.bg-gradient-a) {
 
 @media (width >= 1024px) {
   .profile .profile-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .profile.carousel .profile-card-image {
-    max-height: 560px;
     max-width: unset;
-    aspect-ratio: auto;
   }
-}
-
-.profile.carousel .profile-card-image picture,
-.profile.carousel .profile-card-image img {
-  height: auto;
-  object-fit: fill;
 }
 
 .profile.carousel .profile-card-name,
@@ -494,13 +488,13 @@ main > .profile-container:not(.bg-gradient-a) {
   display: block;
   width: 100%;
   height: 1px;
-  margin: var(--spacing-50) 0;
+  margin: calc(var(--spacing-50) + var(--spacing-25)) 0;
   background: rgb(255 255 255 / 10%);
 }
 
 .profile.overlap .profile-card-overlay .profile-card-name {
   margin: 0;
-  font-size: var(--title-size-m);
+  font-size: var(--title-size-xs);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-200);
   color: var(--color-white);
@@ -508,15 +502,15 @@ main > .profile-container:not(.bg-gradient-a) {
 
 .profile.overlap .profile-card-overlay .profile-card-role {
   margin: 0;
-  font-size: var(--body-size-s);
+  font-size: var(--body-size-xs);
   font-weight: var(--font-weight-bold);
-  line-height: 1.5;
+  line-height: var(--line-height-200);
   color: var(--color-white);
 }
 
 @media (width >= 1024px) {
   .profile.carousel .carousel {
-    --carousel-visible: 3;
+    --carousel-visible: 4;
   }
 }
 
