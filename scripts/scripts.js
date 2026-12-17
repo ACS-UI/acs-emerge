@@ -208,13 +208,14 @@ function observeSectionReveal(main) {
   const sections = [...main.querySelectorAll(':scope > .section')].slice(1);
   if (!sections.length) return;
 
+  // Tall mobile sections may never fit a percentage-based visibility threshold.
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       [...entry.target.children].forEach((content) => content.classList.add('section-visible'));
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0 });
 
   sections.forEach((section) => {
     [...section.children].forEach((content) => content.classList.add('section-fade'));
